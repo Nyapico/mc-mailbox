@@ -1,0 +1,69 @@
+# 受け取りボックス
+#
+# 運営が補填を置いておき、本人が好きなときに取り出す。オフラインでも渡せる。
+#
+# ・発行できるのは mailbox.admin を持つ人だけ（プレイヤー同士のやりとりは無い）
+# ・1件につきラージチェスト1つ分（54スロット）
+# ・受け取り側は取り出すだけ。**中に入れることはできない**（倉庫として使わせない）
+
+# 期限の表示と判定に使う。本番の OS は UTC なので明示している
+timezone: "Asia/Tokyo"
+
+# 既定の受け取り期限（日）。0 にすると無期限
+default-expire-days: 30
+
+# 期限切れを片付ける間隔（分）。
+# 片付けても**記録と中身は残る**ので、/mailbox resend <ID> で作り直せる
+expiry-check-minutes: 60
+
+# このサーバーの名前。開いている間の鍵に使う（hub / main / sigen で別々の名前にすること）
+server-name: "unknown"
+
+# 鍵が何分放置されたら奪ってよいか。
+# 開いている間は1分ごとに鍵を更新するので、ここに引っかかるのは
+# 「サーバーが落ちて鍵が残った」ときだけ
+lock-stale-minutes: 5
+
+# 件名や日時の入力にダイアログ（画面のフォーム）を使う。
+# 1.21.6 より古いクライアントには出せないので、その場合は自動でチャット入力に落ちる
+use-dialogs: true
+
+# ログインしてから通知するまで（20 = 1秒）
+notify-delay-ticks: 40
+
+messages:
+  notify: "&e[受け取りボックス] &f未受け取りが &e%count% &f件あります: &a/mailbox"
+  notify-subject: "&7 ・%subject%"
+
+# --- 保存先 -----------------------------------------------------------------
+#
+# **全サーバーで同じ DB を向けること。** 箱の中身は DB が正で、
+# どの鯖で開いても同じものが見える作りになっている。
+database:
+  host: localhost
+  port: 3306
+  database: minecraft
+  table-prefix: "mailbox_"
+  username: ""
+  password: ""
+  useSSL: false
+  allowPublicKeyRetrieval: true
+  # ⚠ utf8mb4 と書くと接続できない。UTF-8 のままにすること
+  characterEncoding: "UTF-8"
+  serverTimezone: "Asia/Tokyo"
+
+# --- Plan（Player Analytics）の履歴 -----------------------------------------
+#
+# 宛先の「期間指定」で、このプラグインを入れる前まで遡れるようにするために読む。
+# **読み取りだけ**。設定しなくても動く（その場合は導入後の記録だけが対象になる）。
+plan:
+  enabled: false
+  host: localhost
+  port: 3306
+  database: plan
+  table-prefix: "plan_"
+  username: ""
+  password: ""
+  useSSL: false
+  allowPublicKeyRetrieval: true
+  serverTimezone: "Asia/Tokyo"

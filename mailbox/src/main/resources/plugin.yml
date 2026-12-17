@@ -1,0 +1,17 @@
+name: mailbox
+version: 1.3.0
+main: net.domcraft.mailbox.MailboxPlugin
+api-version: '1.21'
+description: 運営が発行する受け取りボックス。オフラインの相手にも補填を渡せる
+commands:
+  mailbox:
+    description: 受け取りボックスを開く
+    aliases: [mb]
+    usage: /mailbox
+permissions:
+  mailbox.use:
+    description: 自分の受け取りボックスを開ける
+    default: true
+  mailbox.admin:
+    description: 発行・他人の箱の閲覧・再送ができる
+    default: op
